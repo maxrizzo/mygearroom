@@ -16,6 +16,8 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedGearIndexRouteImport } from './routes/_authenticated/gear/index'
 import { Route as AuthenticatedGearIdRouteImport } from './routes/_authenticated/gear/$id'
 import { Route as AuthenticatedGearNewRouteImport } from './routes/_authenticated/gear/new'
+import { Route as AuthenticatedTemplatesIndexRouteImport } from './routes/_authenticated/templates/index'
+import { Route as AuthenticatedTemplatesIdRouteImport } from './routes/_authenticated/templates/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -51,6 +53,18 @@ const AuthenticatedGearNewRoute = AuthenticatedGearNewRouteImport.update({
   path: '/gear/new',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedTemplatesIndexRoute =
+  AuthenticatedTemplatesIndexRouteImport.update({
+    id: '/templates/',
+    path: '/templates/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTemplatesIdRoute =
+  AuthenticatedTemplatesIdRouteImport.update({
+    id: '/templates/$id',
+    path: '/templates/$id',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -58,7 +72,9 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/gear/$id': typeof AuthenticatedGearIdRoute
   '/gear/new': typeof AuthenticatedGearNewRoute
+  '/templates/$id': typeof AuthenticatedTemplatesIdRoute
   '/gear/': typeof AuthenticatedGearIndexRoute
+  '/templates/': typeof AuthenticatedTemplatesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -66,7 +82,9 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/gear/$id': typeof AuthenticatedGearIdRoute
   '/gear/new': typeof AuthenticatedGearNewRoute
+  '/templates/$id': typeof AuthenticatedTemplatesIdRoute
   '/gear': typeof AuthenticatedGearIndexRoute
+  '/templates': typeof AuthenticatedTemplatesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -76,14 +94,31 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/gear/$id': typeof AuthenticatedGearIdRoute
   '/_authenticated/gear/new': typeof AuthenticatedGearNewRoute
+  '/_authenticated/templates/$id': typeof AuthenticatedTemplatesIdRoute
   '/_authenticated/gear/': typeof AuthenticatedGearIndexRoute
+  '/_authenticated/templates/': typeof AuthenticatedTemplatesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/auth' | '/reset-password' | '/gear/$id' | '/gear/new' | '/gear/'
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/gear/$id'
+    | '/gear/new'
+    | '/templates/$id'
+    | '/gear/'
+    | '/templates/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/reset-password' | '/gear/$id' | '/gear/new' | '/gear'
+  to:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/gear/$id'
+    | '/gear/new'
+    | '/templates/$id'
+    | '/gear'
+    | '/templates'
   id:
     | '__root__'
     | '/'
@@ -92,7 +127,9 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/_authenticated/gear/$id'
     | '/_authenticated/gear/new'
+    | '/_authenticated/templates/$id'
     | '/_authenticated/gear/'
+    | '/_authenticated/templates/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -153,19 +190,37 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedGearNewRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/templates/': {
+      id: '/_authenticated/templates/'
+      path: '/templates'
+      fullPath: '/templates/'
+      preLoaderRoute: typeof AuthenticatedTemplatesIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/templates/$id': {
+      id: '/_authenticated/templates/$id'
+      path: '/templates/$id'
+      fullPath: '/templates/$id'
+      preLoaderRoute: typeof AuthenticatedTemplatesIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedGearIdRoute: typeof AuthenticatedGearIdRoute
   AuthenticatedGearNewRoute: typeof AuthenticatedGearNewRoute
+  AuthenticatedTemplatesIdRoute: typeof AuthenticatedTemplatesIdRoute
   AuthenticatedGearIndexRoute: typeof AuthenticatedGearIndexRoute
+  AuthenticatedTemplatesIndexRoute: typeof AuthenticatedTemplatesIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedGearIdRoute: AuthenticatedGearIdRoute,
   AuthenticatedGearNewRoute: AuthenticatedGearNewRoute,
+  AuthenticatedTemplatesIdRoute: AuthenticatedTemplatesIdRoute,
   AuthenticatedGearIndexRoute: AuthenticatedGearIndexRoute,
+  AuthenticatedTemplatesIndexRoute: AuthenticatedTemplatesIndexRoute,
 }
 
 const AuthenticatedRouteRouteWithChildren =
