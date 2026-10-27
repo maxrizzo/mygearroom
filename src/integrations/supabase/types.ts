@@ -14,7 +14,260 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      items: {
+        Row: {
+          brand: string | null
+          category: string
+          created_at: string
+          id: string
+          layer_type: string | null
+          manufacture_date: string | null
+          model: string | null
+          name: string
+          notes: string | null
+          per_day: boolean
+          photo_path: string | null
+          purchase_date: string | null
+          quantity: number
+          retirement_date: string | null
+          sports: string[]
+          status: string
+          storage_location: string | null
+          temp_max: number | null
+          temp_min: number | null
+          user_id: string
+          waterproof: boolean
+          weight_g: number | null
+          windproof: boolean
+        }
+        Insert: {
+          brand?: string | null
+          category?: string
+          created_at?: string
+          id?: string
+          layer_type?: string | null
+          manufacture_date?: string | null
+          model?: string | null
+          name: string
+          notes?: string | null
+          per_day?: boolean
+          photo_path?: string | null
+          purchase_date?: string | null
+          quantity?: number
+          retirement_date?: string | null
+          sports?: string[]
+          status?: string
+          storage_location?: string | null
+          temp_max?: number | null
+          temp_min?: number | null
+          user_id?: string
+          waterproof?: boolean
+          weight_g?: number | null
+          windproof?: boolean
+        }
+        Update: {
+          brand?: string | null
+          category?: string
+          created_at?: string
+          id?: string
+          layer_type?: string | null
+          manufacture_date?: string | null
+          model?: string | null
+          name?: string
+          notes?: string | null
+          per_day?: boolean
+          photo_path?: string | null
+          purchase_date?: string | null
+          quantity?: number
+          retirement_date?: string | null
+          sports?: string[]
+          status?: string
+          storage_location?: string | null
+          temp_max?: number | null
+          temp_min?: number | null
+          user_id?: string
+          waterproof?: boolean
+          weight_g?: number | null
+          windproof?: boolean
+        }
+        Relationships: []
+      }
+      template_items: {
+        Row: {
+          id: string
+          item_id: string
+          mode: string
+          template_id: string
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          item_id: string
+          mode?: string
+          template_id: string
+          user_id?: string
+        }
+        Update: {
+          id?: string
+          item_id?: string
+          mode?: string
+          template_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "template_items_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "template_items_template_id_fkey"
+            columns: ["template_id"]
+            isOneToOne: false
+            referencedRelation: "trip_templates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trip_items: {
+        Row: {
+          id: string
+          item_id: string
+          packed: boolean
+          quantity: number
+          reason: string | null
+          source: string
+          suggestion_status: string | null
+          trip_id: string
+          usage: string | null
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          item_id: string
+          packed?: boolean
+          quantity?: number
+          reason?: string | null
+          source?: string
+          suggestion_status?: string | null
+          trip_id: string
+          usage?: string | null
+          user_id?: string
+        }
+        Update: {
+          id?: string
+          item_id?: string
+          packed?: boolean
+          quantity?: number
+          reason?: string | null
+          source?: string
+          suggestion_status?: string | null
+          trip_id?: string
+          usage?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trip_items_item_id_fkey"
+            columns: ["item_id"]
+            isOneToOne: false
+            referencedRelation: "items"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "trip_items_trip_id_fkey"
+            columns: ["trip_id"]
+            isOneToOne: false
+            referencedRelation: "trips"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      trip_templates: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          sport: string
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          sport?: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          sport?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      trips: {
+        Row: {
+          created_at: string
+          end_date: string
+          id: string
+          itinerary: Json
+          name: string
+          notes: string | null
+          report_done: boolean
+          report_notes: string | null
+          start_date: string
+          status: string
+          template_id: string | null
+          user_id: string
+          weather: Json | null
+          weather_fetched_at: string | null
+        }
+        Insert: {
+          created_at?: string
+          end_date: string
+          id?: string
+          itinerary?: Json
+          name: string
+          notes?: string | null
+          report_done?: boolean
+          report_notes?: string | null
+          start_date: string
+          status?: string
+          template_id?: string | null
+          user_id?: string
+          weather?: Json | null
+          weather_fetched_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          end_date?: string
+          id?: string
+          itinerary?: Json
+          name?: string
+          notes?: string | null
+          report_done?: boolean
+          report_notes?: string | null
+          start_date?: string
+          status?: string
+          template_id?: string | null
+          user_id?: string
+          weather?: Json | null
+          weather_fetched_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "trips_template_id_fkey"
+            columns: ["template_id"]
+            isOneToOne: false
+            referencedRelation: "trip_templates"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
     }
     Views: {
       [_ in never]: never
