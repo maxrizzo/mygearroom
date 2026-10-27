@@ -1,24 +1,49 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { useEffect } from "react";
+import { supabase } from "@/integrations/supabase/client";
+import { Button } from "@/components/ui/button";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Gear Room — your gear, ready for the trip" },
+      { name: "description", content: "Catalogue your climbing, backpacking and ski gear and get packed for every trip." },
+      { property: "og:title", content: "Gear Room" },
+      { property: "og:description", content: "Catalogue your outdoor gear and get packed for every trip." },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
+  const navigate = useNavigate();
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      if (data.session) navigate({ to: "/gear", replace: true });
+    });
+  }, [navigate]);
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="flex min-h-screen flex-col justify-between bg-background px-6 py-10 sm:px-12">
+      <div className="flex items-center gap-2">
+        <img src="/favicon.png" alt="" width={28} height={28} className="rounded-md" />
+        <span className="font-display text-lg font-bold">Gear Room</span>
+      </div>
+      <div className="max-w-2xl">
+        <p className="eyebrow mb-4">Climb · Backpack · Ski</p>
+        <h1 className="text-5xl font-extrabold leading-[0.95] sm:text-7xl">
+          Everything you own.
+          <br />
+          <span className="text-primary-ink">Ready when you go.</span>
+        </h1>
+        <p className="mt-6 max-w-md text-lg text-muted-foreground">
+          Your gear wall, trip templates, weather-aware packing lists and a logbook of where it all went.
+        </p>
+        <Button asChild size="lg" className="mt-8 h-12 px-8 text-base">
+          <Link to="/auth">Enter the gear room</Link>
+        </Button>
+      </div>
+      <p className="eyebrow">Private · just for you</p>
+    </main>
   );
 }
