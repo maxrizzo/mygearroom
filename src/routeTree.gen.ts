@@ -10,12 +10,20 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedGearIndexRouteImport } from './routes/_authenticated/gear/index'
+import { Route as AuthenticatedGearIdRouteImport } from './routes/_authenticated/gear/$id'
+import { Route as AuthenticatedGearNewRouteImport } from './routes/_authenticated/gear/new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthRoute = AuthRouteImport.update({
@@ -28,33 +36,68 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedGearIndexRoute = AuthenticatedGearIndexRouteImport.update({
+  id: '/gear/',
+  path: '/gear/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedGearIdRoute = AuthenticatedGearIdRouteImport.update({
+  id: '/gear/$id',
+  path: '/gear/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedGearNewRoute = AuthenticatedGearNewRouteImport.update({
+  id: '/gear/new',
+  path: '/gear/new',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/gear/$id': typeof AuthenticatedGearIdRoute
+  '/gear/new': typeof AuthenticatedGearNewRoute
+  '/gear/': typeof AuthenticatedGearIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/gear/$id': typeof AuthenticatedGearIdRoute
+  '/gear/new': typeof AuthenticatedGearNewRoute
+  '/gear': typeof AuthenticatedGearIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/gear/$id': typeof AuthenticatedGearIdRoute
+  '/_authenticated/gear/new': typeof AuthenticatedGearNewRoute
+  '/_authenticated/gear/': typeof AuthenticatedGearIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/auth' | '/reset-password'
+  fullPaths:
+    '/' | '/auth' | '/reset-password' | '/gear/$id' | '/gear/new' | '/gear/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/auth' | '/reset-password'
-  id: '__root__' | '/' | '/auth' | '/reset-password'
+  to: '/' | '/auth' | '/reset-password' | '/gear/$id' | '/gear/new' | '/gear'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/reset-password'
+    | '/_authenticated/gear/$id'
+    | '/_authenticated/gear/new'
+    | '/_authenticated/gear/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
 }
@@ -66,6 +109,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/auth': {
@@ -82,11 +132,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/gear/': {
+      id: '/_authenticated/gear/'
+      path: '/gear'
+      fullPath: '/gear/'
+      preLoaderRoute: typeof AuthenticatedGearIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/gear/$id': {
+      id: '/_authenticated/gear/$id'
+      path: '/gear/$id'
+      fullPath: '/gear/$id'
+      preLoaderRoute: typeof AuthenticatedGearIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/gear/new': {
+      id: '/_authenticated/gear/new'
+      path: '/gear/new'
+      fullPath: '/gear/new'
+      preLoaderRoute: typeof AuthenticatedGearNewRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedGearIdRoute: typeof AuthenticatedGearIdRoute
+  AuthenticatedGearNewRoute: typeof AuthenticatedGearNewRoute
+  AuthenticatedGearIndexRoute: typeof AuthenticatedGearIndexRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedGearIdRoute: AuthenticatedGearIdRoute,
+  AuthenticatedGearNewRoute: AuthenticatedGearNewRoute,
+  AuthenticatedGearIndexRoute: AuthenticatedGearIndexRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   ResetPasswordRoute: ResetPasswordRoute,
 }
