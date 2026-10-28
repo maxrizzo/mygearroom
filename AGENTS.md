@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Architecture rules
+- Account display names and private avatar paths live in owner-scoped `public.profiles`, read through `useProfile()`; photos use the existing owner-protected bucket and signed URLs. Why: profile identity stays private and updates consistently across navigation and settings.
 - All app pages live under `src/routes/_authenticated/` (client-only, `ssr: false`); data is read with react-query hooks in `src/lib/data.ts`. Why: single-user private app, session lives in localStorage.
 - Reads go through `cached()` and packing-list writes through `updateRow()` in `src/lib/offline.ts`. Why: the active trip must keep working offline and sync later.
 - Clothing suggestions are a pure function in `src/lib/suggest.ts` (tested); merging into packing lists never overwrites confirmed or dismissed rows. Why: refreshes must respect user choices.

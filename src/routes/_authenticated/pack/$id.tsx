@@ -16,7 +16,14 @@ import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/component
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/pack/$id")({
-  head: () => ({ meta: [{ title: "Packing list — Gear Room" }] }),
+  head: () => ({ meta: [
+    { title: "Packing list — Gear Room" },
+    { name: "description", content: "Manage the gear packed for your trip." },
+    { property: "og:title", content: "Packing list — Gear Room" },
+    { property: "og:description", content: "Manage the gear packed for your trip." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: PackList,
 });
 

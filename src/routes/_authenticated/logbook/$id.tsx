@@ -17,7 +17,14 @@ import { WeatherView } from "@/components/WeatherView";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/logbook/$id")({
-  head: () => ({ meta: [{ title: "Trip report — Gear Room" }] }),
+  head: () => ({ meta: [
+    { title: "Trip report — Gear Room" },
+    { name: "description", content: "Record gear use and notes from your trip." },
+    { property: "og:title", content: "Trip report — Gear Room" },
+    { property: "og:description", content: "Record gear use and notes from your trip." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: Report,
 });
 

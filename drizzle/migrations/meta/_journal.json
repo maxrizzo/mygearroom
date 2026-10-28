@@ -15,6 +15,13 @@
       "when": 1793147838457,
       "tag": "0001_trip_calendar_import",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793148425499,
+      "tag": "0002_account_profiles",
+      "breakpoints": true
     }
   ]
 }

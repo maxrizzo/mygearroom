@@ -6,6 +6,33 @@ import type { Suggestion } from "./suggest";
 
 export type ItemWithPhoto = Item & { photo_url: string | null };
 
+export type AccountProfile = { id: string; display_name: string; avatar_path: string | null; avatar_url: string | null; email: string };
+export const profileKey = ["account-profile"];
+export function useProfile() {
+  return useQuery({
+    queryKey: profileKey,
+    queryFn: () => cached("account-profile", async (): Promise<AccountProfile> => {
+      const { data: auth, error: authError } = await supabase.auth.getUser();
+      if (authError) throw authError;
+      if (!auth.user) throw new Error("Please sign in again.");
+      const { data: row, error } = await supabase.from("profiles").select("*").eq("id", auth.user.id).single();
+      if (error) throw error;
+      if (!row) throw new Error("Profile not found.");
+      let avatar_url: string | null = null;
+      if (row.avatar_path) {
+        const signed = await supabase.storage.from("gear-photos").createSignedUrl(row.avatar_path, 21600);
+        avatar_url = signed.data?.signedUrl ?? null;
+      }
+      return { ...row, avatar_url, email: auth.user.email ?? "" };
+    }),
+    staleTime: 60_000,
+  });
+}
+
+export async function saveProfile(id: string, displayName: string, avatarPath: string | null) {
+  must(await supabase.from("profiles").update({ display_name: displayName.trim(), avatar_path: avatarPath }).eq("id", id).select().single());
+}
+
 function must<T>(r: { data: T | null; error: unknown }): T {
   if (r.error) throw r.error;
   return r.data as T;
@@ -76,8 +103,9 @@ export function useTrip(id: string) {
 
 export async function uploadPhoto(file: File) {
   const { data: u } = await supabase.auth.getUser();
+  if (!u.user) throw new Error("Please sign in again.");
   const ext = file.name.split(".").pop() || "jpg";
-  const path = `${u.user!.id}/${crypto.randomUUID()}.${ext}`;
+  const path = `${u.user.id}/${crypto.randomUUID()}.${ext}`;
   const { error } = await supabase.storage.from("gear-photos").upload(path, file, { contentType: file.type });
   if (error) throw error;
   return path;

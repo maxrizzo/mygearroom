@@ -13,7 +13,14 @@ import { ItemPicker } from "@/components/ItemPicker";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/_authenticated/templates/$id")({
-  head: () => ({ meta: [{ title: "Template — Gear Room" }] }),
+  head: () => ({ meta: [
+    { title: "Template — Gear Room" },
+    { name: "description", content: "Review your outdoor trip template." },
+    { property: "og:title", content: "Template — Gear Room" },
+    { property: "og:description", content: "Review your outdoor trip template." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: TemplateEdit,
 });
 

@@ -14,7 +14,14 @@ import { PageHeader } from "@/components/gear-ui";
 import { ItineraryEditor } from "@/components/Itinerary";
 
 export const Route = createFileRoute("/_authenticated/trips/new")({
-  head: () => ({ meta: [{ title: "New trip — Gear Room" }] }),
+  head: () => ({ meta: [
+    { title: "New trip — Gear Room" },
+    { name: "description", content: "Plan a new outdoor trip." },
+    { property: "og:title", content: "New trip — Gear Room" },
+    { property: "og:description", content: "Plan a new outdoor trip." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: NewTrip,
 });
 

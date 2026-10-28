@@ -92,6 +92,24 @@ export type Database = {
         }
         Relationships: []
       }
+      profiles: {
+        Row: {
+          avatar_path: string | null
+          display_name: string
+          id: string
+        }
+        Insert: {
+          avatar_path?: string | null
+          display_name?: string
+          id: string
+        }
+        Update: {
+          avatar_path?: string | null
+          display_name?: string
+          id?: string
+        }
+        Relationships: []
+      }
       template_items: {
         Row: {
           id: string

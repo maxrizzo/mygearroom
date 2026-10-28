@@ -1,10 +1,13 @@
 import { createFileRoute, Link, Outlet, redirect } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { Backpack, BookOpen, LayoutGrid, ListChecks, Settings, WifiOff } from "lucide-react";
+import { Backpack, BookOpen, LayoutGrid, ListChecks, WifiOff } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { flushQueue } from "@/lib/offline";
+import { useProfile } from "@/lib/data";
+import { ProfileAvatar } from "@/components/ProfileAvatar";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/_authenticated")({
   ssr: false,
@@ -23,17 +26,13 @@ const NAV = [
   { to: "/templates", label: "Templates", icon: ListChecks },
   { to: "/pack", label: "Packing", icon: Backpack },
   { to: "/logbook", label: "Logbook", icon: BookOpen },
-  { to: "/settings", label: "Settings", icon: Settings },
 ] as const;
 
 function Layout() {
   const qc = useQueryClient();
   const [online, setOnline] = useState(true);
-  const [email, setEmail] = useState("");
-
-  useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => setEmail(data.user?.email ?? ""));
-  }, []);
+  const { data: profile } = useProfile();
+  const name = profile?.display_name || "Profile";
 
 
   useEffect(() => {
@@ -74,10 +73,6 @@ function Layout() {
             </Link>
           ))}
         </nav>
-        <div className="mt-auto border-t px-3 pt-4">
-          <p className="eyebrow">Signed in as</p>
-          <p className="mt-1 truncate text-sm font-medium">{email}</p>
-        </div>
       </aside>
 
       {!online && (
@@ -87,6 +82,14 @@ function Layout() {
       )}
 
       <main className="mx-auto max-w-6xl px-4 pb-safe pt-6 sm:px-6 md:pb-12 md:pt-10">
+        <header className="mb-6 flex justify-end">
+          <Button asChild variant="ghost" className="h-auto max-w-full gap-3 py-2" >
+            <Link to="/settings" aria-label="Profile and settings">
+              <ProfileAvatar url={profile?.avatar_url} name={profile?.display_name ?? ""} />
+              <span className="max-w-48 truncate text-sm font-semibold">{name}</span>
+            </Link>
+          </Button>
+        </header>
         <Outlet />
       </main>
 
@@ -103,6 +106,10 @@ function Layout() {
               {label}
             </Link>
           ))}
+          <Link to="/settings" aria-label="Profile and settings" className="flex min-w-0 flex-col items-center gap-1 py-2.5 text-[11px] font-medium text-muted-foreground" activeProps={{ className: "!text-primary-ink" }}>
+            <ProfileAvatar url={profile?.avatar_url} name={profile?.display_name ?? ""} className="h-6 w-6" />
+            <span className="w-full truncate px-1 text-center">{name}</span>
+          </Link>
         </div>
       </nav>
     </div>

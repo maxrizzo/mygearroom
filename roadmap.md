@@ -1,0 +1,3 @@
+- [x] Add editable account name and photo.
+- [x] Replace menu account identity with linked avatar/name in the header.
+- [x] Verify saving and reading profile through the app.

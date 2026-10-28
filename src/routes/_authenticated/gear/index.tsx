@@ -9,7 +9,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Chip, Empty, ItemThumb, PageHeader } from "@/components/gear-ui";
 
 export const Route = createFileRoute("/_authenticated/gear/")({
-  head: () => ({ meta: [{ title: "Gear wall — Gear Room" }] }),
+  head: () => ({ meta: [
+    { title: "Gear wall — Gear Room" },
+    { name: "description", content: "Browse your personal outdoor gear collection." },
+    { property: "og:title", content: "Gear wall — Gear Room" },
+    { property: "og:description", content: "Browse your personal outdoor gear collection." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: GearWall,
 });
 

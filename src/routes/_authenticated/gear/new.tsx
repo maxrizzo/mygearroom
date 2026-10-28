@@ -7,7 +7,14 @@ import { ItemForm } from "@/components/ItemForm";
 import { PageHeader } from "@/components/gear-ui";
 
 export const Route = createFileRoute("/_authenticated/gear/new")({
-  head: () => ({ meta: [{ title: "Add item — Gear Room" }] }),
+  head: () => ({ meta: [
+    { title: "Add item — Gear Room" },
+    { name: "description", content: "Add outdoor gear to your Gear Room." },
+    { property: "og:title", content: "Add item — Gear Room" },
+    { property: "og:description", content: "Add outdoor gear to your Gear Room." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: NewItem,
 });
 
