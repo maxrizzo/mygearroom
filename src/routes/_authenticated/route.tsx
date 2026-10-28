@@ -29,6 +29,12 @@ const NAV = [
 function Layout() {
   const qc = useQueryClient();
   const [online, setOnline] = useState(true);
+  const [email, setEmail] = useState("");
+
+  useEffect(() => {
+    supabase.auth.getUser().then(({ data }) => setEmail(data.user?.email ?? ""));
+  }, []);
+
 
   useEffect(() => {
     setOnline(navigator.onLine);
