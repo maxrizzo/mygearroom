@@ -1,7 +1,13 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ChevronRight, Plus } from "lucide-react";
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { CalendarSearch, ChevronRight, Plus } from "lucide-react";
 import { format } from "date-fns";
+import { toast } from "sonner";
 import { useTrips } from "@/lib/data";
+import { importCalendarTrips } from "@/lib/calendar.functions";
+import { cap } from "@/lib/gear";
 import { Button } from "@/components/ui/button";
 import { Empty, PageHeader } from "@/components/gear-ui";
 
@@ -12,17 +18,44 @@ export const Route = createFileRoute("/_authenticated/pack/")({
 
 function PackIndex() {
   const { data: trips = [] } = useTrips();
+  const qc = useQueryClient();
+  const importFn = useServerFn(importCalendarTrips);
+  const [importing, setImporting] = useState(false);
   const live = trips.filter((t) => t.status !== "completed").sort((a, b) => a.start_date.localeCompare(b.start_date));
-  const active = live.filter((t) => t.status === "active");
-  const upcoming = live.filter((t) => t.status === "upcoming");
+  const review = live.filter((t) => t.needs_review);
+  const active = live.filter((t) => t.status === "active" && !t.needs_review);
+  const upcoming = live.filter((t) => t.status === "upcoming" && !t.needs_review);
+
+  async function runImport() {
+    setImporting(true);
+    try {
+      const r = await importFn();
+      if (r.error) return void toast.error(r.error);
+      await qc.invalidateQueries({ queryKey: ["trips"] });
+      toast.success(r.created ? `Found ${r.created} new trip${r.created > 1 ? "s" : ""} — review them below` : "No new trips in your calendar");
+    } catch (e) {
+      toast.error((e as Error).message);
+    } finally {
+      setImporting(false);
+    }
+  }
+
   return (
     <div>
       <PageHeader
         eyebrow="Get ready"
         title="Packing"
-        action={<Button asChild className="h-11 rounded-full"><Link to="/trips/new"><Plus className="h-4 w-4" /> New trip</Link></Button>}
+        action={
+          <div className="flex gap-2">
+            <Button variant="secondary" className="h-11 rounded-full" disabled={importing} onClick={runImport}>
+              <CalendarSearch className={"h-4 w-4 " + (importing ? "animate-pulse" : "")} /> {importing ? "Scanning…" : "From calendar"}
+            </Button>
+            <Button asChild className="h-11 rounded-full"><Link to="/trips/new"><Plus className="h-4 w-4" /> New trip</Link></Button>
+          </div>
+        }
       />
-      {!live.length && <Empty title="No upcoming trips">Plan a trip from a template to get a packing list with weather-aware clothing.</Empty>}
+      {!live.length && <Empty title="No upcoming trips">Plan a trip from a template, or tap "From calendar" to pull trips from Google Calendar.</Empty>}
+      {review.length > 0 && <Group title="To review" trips={review} />}
       {active.length > 0 && <Group title="Active" trips={active} highlight />}
       {upcoming.length > 0 && <Group title="Upcoming" trips={upcoming} />}
     </div>
@@ -35,8 +68,8 @@ function Group({ title, trips, highlight }: { title: string; trips: ReturnType<t
       <p className="eyebrow mb-3">{title}</p>
       <div className="grid gap-3 sm:grid-cols-2">
         {trips.map((t) => (
-          <div key={t.id} className={"rounded-2xl p-5 shadow-card " + (highlight ? "bg-primary text-primary-foreground" : "bg-card")}>
-            <p className="text-sm opacity-80">{format(new Date(t.start_date), "EEE d MMM")} – {format(new Date(t.end_date), "d MMM")}</p>
+          <div key={t.id} className={"rounded-2xl p-5 shadow-card " + (highlight ? "bg-primary text-primary-foreground" : "bg-card") + (t.needs_review ? " border-2 border-dashed border-primary" : "")}>
+            <p className="text-sm opacity-80">{format(new Date(t.start_date), "EEE d MMM")} – {format(new Date(t.end_date), "d MMM")}{t.sport && ` · ${cap(t.sport)}`}</p>
             <p className="mt-1 font-display text-2xl font-bold">{t.name}</p>
             <div className="mt-4 flex gap-2">
               <Button asChild variant={highlight ? "secondary" : "default"} className="h-11 flex-1"><Link to="/pack/$id" params={{ id: t.id }}>Packing list</Link></Button>
