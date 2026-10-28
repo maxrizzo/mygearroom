@@ -18,6 +18,7 @@ import { Route as AuthenticatedGearIdRouteImport } from './routes/_authenticated
 import { Route as AuthenticatedGearNewRouteImport } from './routes/_authenticated/gear/new'
 import { Route as AuthenticatedTemplatesIndexRouteImport } from './routes/_authenticated/templates/index'
 import { Route as AuthenticatedTemplatesIdRouteImport } from './routes/_authenticated/templates/$id'
+import { Route as AuthenticatedTripsNewRouteImport } from './routes/_authenticated/trips/new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -65,6 +66,11 @@ const AuthenticatedTemplatesIdRoute =
     path: '/templates/$id',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedTripsNewRoute = AuthenticatedTripsNewRouteImport.update({
+  id: '/trips/new',
+  path: '/trips/new',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -73,6 +79,7 @@ export interface FileRoutesByFullPath {
   '/gear/$id': typeof AuthenticatedGearIdRoute
   '/gear/new': typeof AuthenticatedGearNewRoute
   '/templates/$id': typeof AuthenticatedTemplatesIdRoute
+  '/trips/new': typeof AuthenticatedTripsNewRoute
   '/gear/': typeof AuthenticatedGearIndexRoute
   '/templates/': typeof AuthenticatedTemplatesIndexRoute
 }
@@ -83,6 +90,7 @@ export interface FileRoutesByTo {
   '/gear/$id': typeof AuthenticatedGearIdRoute
   '/gear/new': typeof AuthenticatedGearNewRoute
   '/templates/$id': typeof AuthenticatedTemplatesIdRoute
+  '/trips/new': typeof AuthenticatedTripsNewRoute
   '/gear': typeof AuthenticatedGearIndexRoute
   '/templates': typeof AuthenticatedTemplatesIndexRoute
 }
@@ -95,6 +103,7 @@ export interface FileRoutesById {
   '/_authenticated/gear/$id': typeof AuthenticatedGearIdRoute
   '/_authenticated/gear/new': typeof AuthenticatedGearNewRoute
   '/_authenticated/templates/$id': typeof AuthenticatedTemplatesIdRoute
+  '/_authenticated/trips/new': typeof AuthenticatedTripsNewRoute
   '/_authenticated/gear/': typeof AuthenticatedGearIndexRoute
   '/_authenticated/templates/': typeof AuthenticatedTemplatesIndexRoute
 }
@@ -107,6 +116,7 @@ export interface FileRouteTypes {
     | '/gear/$id'
     | '/gear/new'
     | '/templates/$id'
+    | '/trips/new'
     | '/gear/'
     | '/templates/'
   fileRoutesByTo: FileRoutesByTo
@@ -117,6 +127,7 @@ export interface FileRouteTypes {
     | '/gear/$id'
     | '/gear/new'
     | '/templates/$id'
+    | '/trips/new'
     | '/gear'
     | '/templates'
   id:
@@ -128,6 +139,7 @@ export interface FileRouteTypes {
     | '/_authenticated/gear/$id'
     | '/_authenticated/gear/new'
     | '/_authenticated/templates/$id'
+    | '/_authenticated/trips/new'
     | '/_authenticated/gear/'
     | '/_authenticated/templates/'
   fileRoutesById: FileRoutesById
@@ -204,6 +216,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTemplatesIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/trips/new': {
+      id: '/_authenticated/trips/new'
+      path: '/trips/new'
+      fullPath: '/trips/new'
+      preLoaderRoute: typeof AuthenticatedTripsNewRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
@@ -211,6 +230,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedGearIdRoute: typeof AuthenticatedGearIdRoute
   AuthenticatedGearNewRoute: typeof AuthenticatedGearNewRoute
   AuthenticatedTemplatesIdRoute: typeof AuthenticatedTemplatesIdRoute
+  AuthenticatedTripsNewRoute: typeof AuthenticatedTripsNewRoute
   AuthenticatedGearIndexRoute: typeof AuthenticatedGearIndexRoute
   AuthenticatedTemplatesIndexRoute: typeof AuthenticatedTemplatesIndexRoute
 }
@@ -219,6 +239,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedGearIdRoute: AuthenticatedGearIdRoute,
   AuthenticatedGearNewRoute: AuthenticatedGearNewRoute,
   AuthenticatedTemplatesIdRoute: AuthenticatedTemplatesIdRoute,
+  AuthenticatedTripsNewRoute: AuthenticatedTripsNewRoute,
   AuthenticatedGearIndexRoute: AuthenticatedGearIndexRoute,
   AuthenticatedTemplatesIndexRoute: AuthenticatedTemplatesIndexRoute,
 }
