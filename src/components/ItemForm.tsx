@@ -1,7 +1,10 @@
 import { useRef, useState } from "react";
-import { Camera, ImagePlus } from "lucide-react";
+import { Camera, ImagePlus, Loader2, ScanBarcode, Sparkles } from "lucide-react";
+import { useServerFn } from "@tanstack/react-start";
 import { CATEGORIES, LAYER_TYPES, SPORTS, STATUSES, cap, isClothing, type ItemInsert } from "@/lib/gear";
 import { uploadPhoto } from "@/lib/data";
+import { identifyGear, type Identified } from "@/lib/identify.functions";
+import { toDataUrl } from "@/lib/image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -13,28 +16,71 @@ import { toast } from "sonner";
 
 export type ItemDraft = ItemInsert;
 
+/** Fill only the fields the user hasn't set yet. */
+function merge(d: ItemDraft, r: Identified): ItemDraft {
+  const n = { ...d };
+  const fill = <K extends keyof ItemDraft>(k: K, v: ItemDraft[K] | null | undefined, empty: (x: ItemDraft[K]) => boolean = (x) => x == null || x === "") => {
+    if (v != null && empty(n[k])) n[k] = v;
+  };
+  fill("name", r.name);
+  fill("brand", r.brand);
+  fill("model", r.model);
+  fill("category", r.category, (x) => !x || x === "other");
+  fill("sports", r.sports.length ? r.sports : null, (x) => !x || x.length === 0);
+  fill("weight_g", r.weight_g);
+  fill("layer_type", r.layer_type);
+  fill("temp_min", r.temp_min);
+  fill("temp_max", r.temp_max);
+  fill("waterproof", r.waterproof, (x) => !x);
+  fill("windproof", r.windproof, (x) => !x);
+  const note = [r.notes, r.barcode && `Barcode ${r.barcode}`].filter(Boolean).join(" · ");
+  fill("notes", note || null);
+  return n;
+}
+
 export function ItemForm({
   initial,
   photoUrl,
   onSubmit,
   submitLabel,
+  autoIdentify = false,
 }: {
   initial: ItemDraft;
   photoUrl?: string | null;
   onSubmit: (d: ItemDraft) => Promise<void>;
   submitLabel: string;
+  autoIdentify?: boolean;
 }) {
   const [d, setD] = useState<ItemDraft>(initial);
   const [preview, setPreview] = useState<string | null>(photoUrl ?? null);
   const [busy, setBusy] = useState(false);
+  const [scanning, setScanning] = useState(false);
   const camRef = useRef<HTMLInputElement>(null);
   const libRef = useRef<HTMLInputElement>(null);
+  const barRef = useRef<HTMLInputElement>(null);
+  const identify = useServerFn(identifyGear);
   const set = <K extends keyof ItemDraft>(k: K, v: ItemDraft[K]) => setD((p) => ({ ...p, [k]: v }));
   const num = (v: string) => (v === "" ? null : Number(v));
+
+  async function recognise(f: File) {
+    setScanning(true);
+    try {
+      const { result, error } = await identify({ data: { image: await toDataUrl(f) } });
+      if (error) return void toast.error(error);
+      if (!result?.found) return void toast("Couldn't tell what that is — fill it in by hand.");
+      setD((p) => merge(p, result));
+      toast.success(`Looks like ${[result.brand, result.name].filter(Boolean).join(" ")} — check the details.`);
+    } catch (e) {
+      toast.error("Recognition failed: " + (e as Error).message);
+    } finally {
+      setScanning(false);
+    }
+  }
 
   async function onFile(f?: File) {
     if (!f) return;
     setPreview(URL.createObjectURL(f));
+    if (autoIdentify) void recognise(f);
     try {
       const path = await uploadPhoto(f);
       set("photo_path", path);
@@ -57,7 +103,14 @@ export function ItemForm({
       }}
     >
       <div className="space-y-3">
-        <ItemThumb url={preview} name={d.name || "Item"} className="aspect-square rounded-2xl" />
+        <div className="relative">
+          <ItemThumb url={preview} name={d.name || "Item"} className="aspect-square rounded-2xl" />
+          {scanning && (
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-2xl bg-background/80 text-sm font-medium">
+              <Loader2 className="h-6 w-6 animate-spin text-primary" /> Recognising…
+            </div>
+          )}
+        </div>
         <div className="grid grid-cols-2 gap-2">
           <Button type="button" variant="secondary" className="h-11" onClick={() => camRef.current?.click()}>
             <Camera className="h-4 w-4" /> Camera
@@ -66,8 +119,17 @@ export function ItemForm({
             <ImagePlus className="h-4 w-4" /> Library
           </Button>
         </div>
+        <Button type="button" variant="outline" className="h-11 w-full" disabled={scanning} onClick={() => barRef.current?.click()}>
+          <ScanBarcode className="h-4 w-4" /> Scan barcode
+        </Button>
+        {autoIdentify && (
+          <p className="flex items-start gap-1.5 text-xs text-muted-foreground">
+            <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0" /> Snap the item or its tag and the details fill in. Always check the weight.
+          </p>
+        )}
         <input ref={camRef} type="file" accept="image/*" capture="environment" hidden onChange={(e) => onFile(e.target.files?.[0])} />
         <input ref={libRef} type="file" accept="image/*" hidden onChange={(e) => onFile(e.target.files?.[0])} />
+        <input ref={barRef} type="file" accept="image/*" capture="environment" hidden onChange={(e) => { const f = e.target.files?.[0]; if (f) void recognise(f); e.target.value = ""; }} />
       </div>
 
       <div className="space-y-8">
