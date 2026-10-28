@@ -20,6 +20,7 @@ function NewItem() {
       <PageHeader title="Add item" />
       <ItemForm
         submitLabel="Add to gear wall"
+        autoIdentify
         initial={{ name: "", category: "other", sports: [], quantity: 1, status: "active" }}
         onSubmit={async (d) => {
           const { error } = await supabase.from("items").insert(d);
