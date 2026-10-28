@@ -77,7 +77,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
       { title: "Gear Room" },
-      { name: "description", content: "Your virtual gear room for climbing, backpacking and skiing." },
+      { name: "description", content: "Your virtual gear room for outdoor adventures." },
       { name: "theme-color", content: "#FF6700" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
       { property: "og:type", content: "website" },

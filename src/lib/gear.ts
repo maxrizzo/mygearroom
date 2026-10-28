@@ -41,6 +41,27 @@ export const STATUSES = ["active", "needs repair", "retired"] as const;
 export const LAYER_TYPES = ["base", "mid", "insulation", "shell", "accessory"] as const;
 export type LayerType = (typeof LAYER_TYPES)[number];
 
+export type GearFilter = { q?: string; sport?: string | null; category?: string; status?: string };
+
+/**
+ * Gear wall filtering. `status` "visible" (the default) hides retired gear; "all"
+ * shows retired too; any real status shows only that one.
+ */
+export function filterItems<T extends Pick<Item, "name" | "brand" | "model" | "storage_location" | "status" | "sports" | "category">>(
+  items: T[],
+  f: GearFilter = {},
+): T[] {
+  const s = (f.q ?? "").trim().toLowerCase();
+  const status = f.status ?? "visible";
+  return items.filter((i) => {
+    if (status === "visible" ? i.status === "retired" : status !== "all" && i.status !== status) return false;
+    if (f.sport && !i.sports.includes(f.sport)) return false;
+    if (f.category && f.category !== "all" && i.category !== f.category) return false;
+    if (s && ![i.name, i.brand, i.model, i.storage_location].some((x) => x?.toLowerCase().includes(s))) return false;
+    return true;
+  });
+}
+
 export const isClothing = (category: string) => category === "clothing" || category === "footwear";
 
 export const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);

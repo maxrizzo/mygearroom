@@ -7,7 +7,7 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Gear Room — your gear, ready for the trip" },
-      { name: "description", content: "Catalogue your climbing, backpacking and ski gear and get packed for every trip." },
+      { name: "description", content: "Catalogue your outdoor gear and get packed for every trip." },
       { property: "og:title", content: "Gear Room" },
       { property: "og:description", content: "Catalogue your outdoor gear and get packed for every trip." },
     ],
@@ -30,7 +30,7 @@ function Index() {
         <span className="font-display text-lg font-bold">Gear Room</span>
       </div>
       <div className="max-w-2xl">
-        <p className="eyebrow mb-4">Climb · Backpack · Ski</p>
+        <p className="eyebrow mb-4">Outdoor gear · Trips · Packing</p>
         <h1 className="text-5xl font-extrabold leading-[0.95] sm:text-7xl">
           Everything you own.
           <br />
