@@ -211,14 +211,17 @@ export type Database = {
       }
       trips: {
         Row: {
+          calendar_event_id: string | null
           created_at: string
           end_date: string
           id: string
           itinerary: Json
           name: string
+          needs_review: boolean
           notes: string | null
           report_done: boolean
           report_notes: string | null
+          sport: string | null
           start_date: string
           status: string
           template_id: string | null
@@ -227,14 +230,17 @@ export type Database = {
           weather_fetched_at: string | null
         }
         Insert: {
+          calendar_event_id?: string | null
           created_at?: string
           end_date: string
           id?: string
           itinerary?: Json
           name: string
+          needs_review?: boolean
           notes?: string | null
           report_done?: boolean
           report_notes?: string | null
+          sport?: string | null
           start_date: string
           status?: string
           template_id?: string | null
@@ -243,14 +249,17 @@ export type Database = {
           weather_fetched_at?: string | null
         }
         Update: {
+          calendar_event_id?: string | null
           created_at?: string
           end_date?: string
           id?: string
           itinerary?: Json
           name?: string
+          needs_review?: boolean
           notes?: string | null
           report_done?: boolean
           report_notes?: string | null
+          sport?: string | null
           start_date?: string
           status?: string
           template_id?: string | null
