@@ -78,7 +78,7 @@ export function ItemForm({
           <Field label="Brand"><Input value={d.brand ?? ""} onChange={(e) => set("brand", e.target.value || null)} className="h-11" /></Field>
           <Field label="Model"><Input value={d.model ?? ""} onChange={(e) => set("model", e.target.value || null)} className="h-11" /></Field>
           <Field label="Category">
-            <Select value={d.category} onValueChange={(v) => set("category", v)}>
+            <Select value={d.category ?? "other"} onValueChange={(v) => set("category", v)}>
               <SelectTrigger className="h-11"><SelectValue /></SelectTrigger>
               <SelectContent>{CATEGORIES.map((c) => <SelectItem key={c} value={c}>{cap(c)}</SelectItem>)}</SelectContent>
             </Select>

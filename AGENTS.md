@@ -8,3 +8,9 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Architecture rules
+- All app pages live under `src/routes/_authenticated/` (client-only, `ssr: false`); data is read with react-query hooks in `src/lib/data.ts`. Why: single-user private app, session lives in localStorage.
+- Reads go through `cached()` and packing-list writes through `updateRow()` in `src/lib/offline.ts`. Why: the active trip must keep working offline and sync later.
+- Clothing suggestions are a pure function in `src/lib/suggest.ts` (tested); merging into packing lists never overwrites confirmed or dismissed rows. Why: refreshes must respect user choices.
+- Itinerary and weather are stored as JSON on the `trips` row. Why: user requirement.

@@ -45,7 +45,7 @@ export function WeatherView({ stops, weather, start }: { stops: Stop[]; weather:
   );
 }
 
-function Sum({ icon: Icon, label, value, day }: { icon: typeof Wind; label: string; value?: string; day?: number }) {
+function Sum({ icon: Icon, label, value, day }: { icon: typeof Wind; label: string; value?: string | undefined; day?: number | undefined }) {
   return (
     <div className="rounded-2xl border bg-card p-4">
       <p className="eyebrow flex items-center gap-1.5"><Icon className="h-3.5 w-3.5" />{label}</p>

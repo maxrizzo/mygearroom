@@ -93,10 +93,10 @@ export async function fetchTripWeather(stops: Stop[]): Promise<TripWeather> {
 }
 
 export type WeatherSummary = {
-  coldest?: { value: number; date: string; day: number };
-  warmest?: { value: number; date: string; day: number };
-  wettest?: { value: number; date: string; day: number; snow: number };
-  windiest?: { value: number; date: string; day: number };
+  coldest?: undefined | { value: number; date: string; day: number };
+  warmest?: undefined | { value: number; date: string; day: number };
+  wettest?: undefined | { value: number; date: string; day: number; snow: number };
+  windiest?: undefined | { value: number; date: string; day: number };
   anyAvailable: boolean;
   allAvailable: boolean;
 };
