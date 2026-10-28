@@ -28,7 +28,7 @@ export function ItemThumb({ url, name, className }: { url: string | null | undef
   );
 }
 
-export function Chip({ active, onClick, children }: { active?: boolean; onClick?: () => void; children: ReactNode }) {
+export function Chip({ active, onClick, children }: { active?: boolean | undefined; onClick?: () => void; children: ReactNode }) {
   return (
     <button
       type="button"
