@@ -5,7 +5,14 @@ import type { Stop } from "@/lib/weather";
 import { Empty, PageHeader } from "@/components/gear-ui";
 
 export const Route = createFileRoute("/_authenticated/logbook/")({
-  head: () => ({ meta: [{ title: "Logbook — Gear Room" }] }),
+  head: () => ({ meta: [
+    { title: "Logbook — Gear Room" },
+    { name: "description", content: "Review your past outdoor adventures." },
+    { property: "og:title", content: "Logbook — Gear Room" },
+    { property: "og:description", content: "Review your past outdoor adventures." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: Logbook,
 });
 

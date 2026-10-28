@@ -12,7 +12,14 @@ import { Button } from "@/components/ui/button";
 import { Empty, PageHeader } from "@/components/gear-ui";
 
 export const Route = createFileRoute("/_authenticated/pack/")({
-  head: () => ({ meta: [{ title: "Packing — Gear Room" }] }),
+  head: () => ({ meta: [
+    { title: "Packing — Gear Room" },
+    { name: "description", content: "Review and prepare your outdoor trips." },
+    { property: "og:title", content: "Packing — Gear Room" },
+    { property: "og:description", content: "Review and prepare your outdoor trips." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: PackIndex,
 });
 

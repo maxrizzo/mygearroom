@@ -14,7 +14,14 @@ import {
 } from "@/components/ui/alert-dialog";
 
 export const Route = createFileRoute("/_authenticated/gear/$id")({
-  head: () => ({ meta: [{ title: "Item — Gear Room" }] }),
+  head: () => ({ meta: [
+    { title: "Item — Gear Room" },
+    { name: "description", content: "Review and update your outdoor gear." },
+    { property: "og:title", content: "Item — Gear Room" },
+    { property: "og:description", content: "Review and update your outdoor gear." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: ItemPage,
 });
 

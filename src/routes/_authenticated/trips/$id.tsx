@@ -17,7 +17,14 @@ import { WeatherView } from "@/components/WeatherView";
 import { ItineraryEditor } from "@/components/Itinerary";
 
 export const Route = createFileRoute("/_authenticated/trips/$id")({
-  head: () => ({ meta: [{ title: "Trip — Gear Room" }] }),
+  head: () => ({ meta: [
+    { title: "Trip — Gear Room" },
+    { name: "description", content: "Review trip details, itinerary and weather." },
+    { property: "og:title", content: "Trip — Gear Room" },
+    { property: "og:description", content: "Review trip details, itinerary and weather." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: TripPage,
 });
 

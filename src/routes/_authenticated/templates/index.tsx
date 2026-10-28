@@ -13,7 +13,14 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Empty, PageHeader } from "@/components/gear-ui";
 
 export const Route = createFileRoute("/_authenticated/templates/")({
-  head: () => ({ meta: [{ title: "Trip templates — Gear Room" }] }),
+  head: () => ({ meta: [
+    { title: "Trip templates — Gear Room" },
+    { name: "description", content: "Manage reusable outdoor trip packing templates." },
+    { property: "og:title", content: "Trip templates — Gear Room" },
+    { property: "og:description", content: "Manage reusable outdoor trip packing templates." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary" },
+  ] }),
   component: Templates,
 });
 

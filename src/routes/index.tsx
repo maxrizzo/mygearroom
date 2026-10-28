@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { title: "Gear Room — your gear, ready for the trip" },
       { name: "description", content: "Catalogue your outdoor gear and get packed for every trip." },
       { property: "og:title", content: "Gear Room" },
