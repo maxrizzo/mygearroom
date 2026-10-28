@@ -31,7 +31,7 @@ function Settings() {
 
   return (
     <div className="max-w-xl">
-      <Link to="/logbook" className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground"><ArrowLeft className="h-4 w-4" /> Logbook</Link>
+      <Link to="/gear" className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground"><ArrowLeft className="h-4 w-4" /> Gear wall</Link>
       <PageHeader title="Settings" />
       <section className="mb-6 rounded-2xl border bg-card p-5">
         <p className="eyebrow">Account</p>
