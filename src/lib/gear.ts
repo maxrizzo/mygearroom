@@ -7,7 +7,17 @@ export type TemplateItem = Database["public"]["Tables"]["template_items"]["Row"]
 export type Trip = Database["public"]["Tables"]["trips"]["Row"];
 export type TripItem = Database["public"]["Tables"]["trip_items"]["Row"];
 
-export const SPORTS = ["climbing", "backpacking", "skiing"] as const;
+export const SPORTS = [
+  "hiking",
+  "backpacking",
+  "scrambling",
+  "rock climbing",
+  "mountaineering",
+  "ski touring",
+  "resort skiing",
+  "trail running",
+  "camping",
+] as const;
 export type Sport = (typeof SPORTS)[number];
 
 export const CATEGORIES = [
