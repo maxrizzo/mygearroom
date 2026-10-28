@@ -15,7 +15,9 @@ export function useProfile() {
       const { data: auth, error: authError } = await supabase.auth.getUser();
       if (authError) throw authError;
       if (!auth.user) throw new Error("Please sign in again.");
-      const row = must(await supabase.from("profiles").select("*").eq("id", auth.user.id).single());
+      const { data: row, error } = await supabase.from("profiles").select("*").eq("id", auth.user.id).single();
+      if (error) throw error;
+      if (!row) throw new Error("Profile not found.");
       let avatar_url: string | null = null;
       if (row.avatar_path) {
         const signed = await supabase.storage.from("gear-photos").createSignedUrl(row.avatar_path, 21600);
