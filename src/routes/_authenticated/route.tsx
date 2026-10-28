@@ -1,7 +1,7 @@
 import { createFileRoute, Link, Outlet, redirect } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { Backpack, BookOpen, LayoutGrid, ListChecks, WifiOff } from "lucide-react";
+import { Backpack, BookOpen, LayoutGrid, ListChecks, Settings, WifiOff } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { flushQueue } from "@/lib/offline";
@@ -23,6 +23,7 @@ const NAV = [
   { to: "/templates", label: "Templates", icon: ListChecks },
   { to: "/pack", label: "Packing", icon: Backpack },
   { to: "/logbook", label: "Logbook", icon: BookOpen },
+  { to: "/settings", label: "Settings", icon: Settings },
 ] as const;
 
 function Layout() {
