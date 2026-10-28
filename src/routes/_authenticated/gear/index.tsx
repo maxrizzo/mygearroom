@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { Plus, Search } from "lucide-react";
 import { useItems } from "@/lib/data";
-import { CATEGORIES, SPORTS, STATUSES, cap, itemHealth } from "@/lib/gear";
+import { CATEGORIES, SPORTS, STATUSES, cap, filterItems, itemHealth } from "@/lib/gear";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -20,16 +20,7 @@ function GearWall() {
   const [category, setCategory] = useState("all");
   const [status, setStatus] = useState("visible");
 
-  const shown = useMemo(() => {
-    const s = q.trim().toLowerCase();
-    return items.filter((i) => {
-      if (status === "visible" ? i.status === "retired" : status !== "all" && i.status !== status) return false;
-      if (sport && !i.sports.includes(sport)) return false;
-      if (category !== "all" && i.category !== category) return false;
-      if (s && ![i.name, i.brand, i.model, i.storage_location].some((f) => f?.toLowerCase().includes(s))) return false;
-      return true;
-    });
-  }, [items, q, sport, category, status]);
+  const shown = useMemo(() => filterItems(items, { q, sport, category, status }), [items, q, sport, category, status]);
 
   return (
     <div>
@@ -61,7 +52,7 @@ function GearWall() {
           <Select value={status} onValueChange={setStatus}>
             <SelectTrigger className="h-11 w-full sm:w-40"><SelectValue /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="visible">In service</SelectItem>
+              <SelectItem value="visible">Not retired</SelectItem>
               {STATUSES.map((c) => <SelectItem key={c} value={c}>{cap(c)}</SelectItem>)}
               <SelectItem value="all">Everything</SelectItem>
             </SelectContent>
