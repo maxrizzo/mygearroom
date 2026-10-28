@@ -23,8 +23,8 @@ const items: Row[] = [
 const names = (rows: Row[]) => rows.map((r) => r.name);
 
 describe("gear wall filtering", () => {
-  it("hides retired gear by default but keeps gear awaiting repair", () => {
-    expect(names(filterItems(items))).toEqual(["Shell jacket", "Two-person tent"]);
+  it("shows only active gear by default", () => {
+    expect(names(filterItems(items))).toEqual(["Shell jacket"]);
   });
 
   it("shows only the gear with the chosen status", () => {

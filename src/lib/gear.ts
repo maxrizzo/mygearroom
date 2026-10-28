@@ -44,17 +44,17 @@ export type LayerType = (typeof LAYER_TYPES)[number];
 export type GearFilter = { q?: string; sport?: string | null; category?: string; status?: string };
 
 /**
- * Gear wall filtering. `status` "visible" (the default) hides retired gear; "all"
- * shows retired too; any real status shows only that one.
+ * Gear wall filtering. `status` defaults to "active"; "all" shows everything;
+ * any real status shows only that one.
  */
 export function filterItems<T extends Pick<Item, "name" | "brand" | "model" | "storage_location" | "status" | "sports" | "category">>(
   items: T[],
   f: GearFilter = {},
 ): T[] {
   const s = (f.q ?? "").trim().toLowerCase();
-  const status = f.status ?? "visible";
+  const status = f.status ?? "active";
   return items.filter((i) => {
-    if (status === "visible" ? i.status === "retired" : status !== "all" && i.status !== status) return false;
+    if (status !== "all" && i.status !== status) return false;
     if (f.sport && !i.sports.includes(f.sport)) return false;
     if (f.category && f.category !== "all" && i.category !== f.category) return false;
     if (s && ![i.name, i.brand, i.model, i.storage_location].some((x) => x?.toLowerCase().includes(s))) return false;
