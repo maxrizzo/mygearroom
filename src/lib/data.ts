@@ -101,8 +101,9 @@ export function useTrip(id: string) {
 
 export async function uploadPhoto(file: File) {
   const { data: u } = await supabase.auth.getUser();
+  if (!u.user) throw new Error("Please sign in again.");
   const ext = file.name.split(".").pop() || "jpg";
-  const path = `${u.user!.id}/${crypto.randomUUID()}.${ext}`;
+  const path = `${u.user.id}/${crypto.randomUUID()}.${ext}`;
   const { error } = await supabase.storage.from("gear-photos").upload(path, file, { contentType: file.type });
   if (error) throw error;
   return path;
