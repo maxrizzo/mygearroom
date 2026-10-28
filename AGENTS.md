@@ -14,3 +14,5 @@
 - Reads go through `cached()` and packing-list writes through `updateRow()` in `src/lib/offline.ts`. Why: the active trip must keep working offline and sync later.
 - Clothing suggestions are a pure function in `src/lib/suggest.ts` (tested); merging into packing lists never overwrites confirmed or dismissed rows. Why: refreshes must respect user choices.
 - Itinerary and weather are stored as JSON on the `trips` row. Why: user requirement.
+- AI calls (gear photo recognition, calendar trip import) run in server functions via `aiJson()` in `src/lib/ai.server.ts` (streamed, strict JSON schema). Why: keeps the key server-side and one place for error handling.
+- Calendar-imported trips carry `calendar_event_id` (dedupe) and `needs_review` until the user confirms. Why: AI picks must be checked by the user.

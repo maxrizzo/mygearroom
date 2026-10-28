@@ -38,9 +38,9 @@ describe("gear wall filtering", () => {
   });
 
   it("filters by sport, category and search text", () => {
-    expect(names(filterItems(items, { sport: "camping" }))).toEqual(["Two-person tent"]);
+    expect(names(filterItems(items, { status: "all", sport: "camping" }))).toEqual(["Two-person tent"]);
     expect(names(filterItems(items, { category: "cooking" }))).toEqual([]);
-    expect(names(filterItems(items, { q: "garage bin 3" }))).toEqual(["Two-person tent"]);
+    expect(names(filterItems(items, { status: "all", q: "garage bin 3" }))).toEqual(["Two-person tent"]);
     expect(names(filterItems(items, { q: "msr" }))).toEqual([]);
   });
 });

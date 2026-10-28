@@ -1,12 +1,13 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { ArrowLeft, Backpack, Pencil, RefreshCw, Trash2 } from "lucide-react";
+import { ArrowLeft, Backpack, CalendarCheck, Check, Pencil, RefreshCw, Trash2 } from "lucide-react";
 import { format } from "date-fns";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
-import { useItems, useTrip } from "@/lib/data";
-import { tripDays } from "@/lib/gear";
+import { seedFromTemplate, useItems, useTemplates, useTrip } from "@/lib/data";
+import { SPORTS, cap, tripDays } from "@/lib/gear";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { refreshWeather } from "@/lib/trip-actions";
 import type { Stop, TripWeather } from "@/lib/weather";
 import { Button } from "@/components/ui/button";
@@ -24,6 +25,7 @@ function TripPage() {
   const { id } = Route.useParams();
   const { data } = useTrip(id);
   const { data: items = [] } = useItems();
+  const { data: templates = [] } = useTemplates();
   const qc = useQueryClient();
   const navigate = useNavigate();
   const [busy, setBusy] = useState(false);
@@ -65,6 +67,27 @@ function TripPage() {
           navigate({ to: "/pack" });
         }}><Trash2 className="h-5 w-5" /></Button>}
       />
+
+      {trip.needs_review && (
+        <section className="mb-8 rounded-2xl border-2 border-primary bg-card p-5 shadow-card">
+          <p className="eyebrow mb-1 flex items-center gap-1.5 text-primary-ink"><CalendarCheck className="h-4 w-4" /> From your calendar — please review</p>
+          <p className="mb-4 text-sm text-muted-foreground">Check the dates, sport and template. Notes below hold the original invite details.</p>
+          <div className="mb-4 grid gap-3 sm:grid-cols-2">
+            <Select value={trip.sport ?? ""} onValueChange={async (v) => { await supabase.from("trips").update({ sport: v }).eq("id", id); await reload(); }}>
+              <SelectTrigger className="h-11"><SelectValue placeholder="Sport" /></SelectTrigger>
+              <SelectContent>{SPORTS.map((s) => <SelectItem key={s} value={s}>{cap(s)}</SelectItem>)}</SelectContent>
+            </Select>
+            <Select value={trip.template_id ?? ""} onValueChange={async (v) => { await supabase.from("trips").update({ template_id: v }).eq("id", id); await seedFromTemplate(id, v); await reload(); }}>
+              <SelectTrigger className="h-11"><SelectValue placeholder="Template" /></SelectTrigger>
+              <SelectContent>{templates.map((t) => <SelectItem key={t.id} value={t.id}>{t.name}</SelectItem>)}</SelectContent>
+            </Select>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button className="h-11" onClick={async () => { await supabase.from("trips").update({ needs_review: false }).eq("id", id); await reload(); toast.success("Trip confirmed"); }}><Check className="h-4 w-4" /> Looks good</Button>
+            <Button variant="ghost" className="h-11" onClick={async () => { await supabase.from("trips").delete().eq("id", id); await qc.invalidateQueries({ queryKey: ["trips"] }); navigate({ to: "/pack" }); }}>Not a trip</Button>
+          </div>
+        </section>
+      )}
 
       <div className="mb-8 flex flex-wrap gap-2">
         <Button asChild className="h-11"><Link to="/pack/$id" params={{ id }}><Backpack className="h-4 w-4" /> Packing list</Link></Button>
