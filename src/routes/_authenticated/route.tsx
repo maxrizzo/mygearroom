@@ -74,6 +74,10 @@ function Layout() {
             </Link>
           ))}
         </nav>
+        <div className="mt-auto border-t px-3 pt-4">
+          <p className="eyebrow">Signed in as</p>
+          <p className="mt-1 truncate text-sm font-medium">{email}</p>
+        </div>
       </aside>
 
       {!online && (
@@ -87,7 +91,7 @@ function Layout() {
       </main>
 
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 backdrop-blur md:hidden" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
-        <div className="grid grid-cols-4">
+        <div className="grid grid-cols-5">
           {NAV.map(({ to, label, icon: Icon }) => (
             <Link
               key={to}

@@ -1,9 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Settings } from "lucide-react";
 import { format } from "date-fns";
 import { useTrips } from "@/lib/data";
 import type { Stop } from "@/lib/weather";
-import { Button } from "@/components/ui/button";
 import { Empty, PageHeader } from "@/components/gear-ui";
 
 export const Route = createFileRoute("/_authenticated/logbook/")({
@@ -19,7 +17,6 @@ function Logbook() {
       <PageHeader
         eyebrow={`${done.length} trips`}
         title="Logbook"
-        action={<Button asChild variant="ghost" size="icon" aria-label="Settings"><Link to="/settings"><Settings className="h-5 w-5" /></Link></Button>}
       />
       {!done.length && <Empty title="No trips logged yet">Completed trips land here with their itinerary, weather and report.</Empty>}
       <ol className="relative space-y-4 border-l-2 border-border pl-6">
