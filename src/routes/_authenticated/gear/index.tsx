@@ -18,7 +18,7 @@ function GearWall() {
   const [q, setQ] = useState("");
   const [sport, setSport] = useState<string | null>(null);
   const [category, setCategory] = useState("all");
-  const [status, setStatus] = useState("visible");
+  const [status, setStatus] = useState("active");
 
   const shown = useMemo(() => filterItems(items, { q, sport, category, status }), [items, q, sport, category, status]);
 
@@ -52,7 +52,6 @@ function GearWall() {
           <Select value={status} onValueChange={setStatus}>
             <SelectTrigger className="h-11 w-full sm:w-40"><SelectValue /></SelectTrigger>
             <SelectContent>
-              <SelectItem value="visible">Not retired</SelectItem>
               {STATUSES.map((c) => <SelectItem key={c} value={c}>{cap(c)}</SelectItem>)}
               <SelectItem value="all">Everything</SelectItem>
             </SelectContent>
