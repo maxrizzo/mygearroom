@@ -16,6 +16,8 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedGearIndexRouteImport } from './routes/_authenticated/gear/index'
 import { Route as AuthenticatedGearIdRouteImport } from './routes/_authenticated/gear/$id'
 import { Route as AuthenticatedGearNewRouteImport } from './routes/_authenticated/gear/new'
+import { Route as AuthenticatedPackIndexRouteImport } from './routes/_authenticated/pack/index'
+import { Route as AuthenticatedPackIdRouteImport } from './routes/_authenticated/pack/$id'
 import { Route as AuthenticatedTemplatesIndexRouteImport } from './routes/_authenticated/templates/index'
 import { Route as AuthenticatedTemplatesIdRouteImport } from './routes/_authenticated/templates/$id'
 import { Route as AuthenticatedTripsIdRouteImport } from './routes/_authenticated/trips/$id'
@@ -55,6 +57,16 @@ const AuthenticatedGearNewRoute = AuthenticatedGearNewRouteImport.update({
   path: '/gear/new',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedPackIndexRoute = AuthenticatedPackIndexRouteImport.update({
+  id: '/pack/',
+  path: '/pack/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPackIdRoute = AuthenticatedPackIdRouteImport.update({
+  id: '/pack/$id',
+  path: '/pack/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedTemplatesIndexRoute =
   AuthenticatedTemplatesIndexRouteImport.update({
     id: '/templates/',
@@ -84,10 +96,12 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/gear/$id': typeof AuthenticatedGearIdRoute
   '/gear/new': typeof AuthenticatedGearNewRoute
+  '/pack/$id': typeof AuthenticatedPackIdRoute
   '/templates/$id': typeof AuthenticatedTemplatesIdRoute
   '/trips/$id': typeof AuthenticatedTripsIdRoute
   '/trips/new': typeof AuthenticatedTripsNewRoute
   '/gear/': typeof AuthenticatedGearIndexRoute
+  '/pack/': typeof AuthenticatedPackIndexRoute
   '/templates/': typeof AuthenticatedTemplatesIndexRoute
 }
 export interface FileRoutesByTo {
@@ -96,10 +110,12 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/gear/$id': typeof AuthenticatedGearIdRoute
   '/gear/new': typeof AuthenticatedGearNewRoute
+  '/pack/$id': typeof AuthenticatedPackIdRoute
   '/templates/$id': typeof AuthenticatedTemplatesIdRoute
   '/trips/$id': typeof AuthenticatedTripsIdRoute
   '/trips/new': typeof AuthenticatedTripsNewRoute
   '/gear': typeof AuthenticatedGearIndexRoute
+  '/pack': typeof AuthenticatedPackIndexRoute
   '/templates': typeof AuthenticatedTemplatesIndexRoute
 }
 export interface FileRoutesById {
@@ -110,10 +126,12 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/gear/$id': typeof AuthenticatedGearIdRoute
   '/_authenticated/gear/new': typeof AuthenticatedGearNewRoute
+  '/_authenticated/pack/$id': typeof AuthenticatedPackIdRoute
   '/_authenticated/templates/$id': typeof AuthenticatedTemplatesIdRoute
   '/_authenticated/trips/$id': typeof AuthenticatedTripsIdRoute
   '/_authenticated/trips/new': typeof AuthenticatedTripsNewRoute
   '/_authenticated/gear/': typeof AuthenticatedGearIndexRoute
+  '/_authenticated/pack/': typeof AuthenticatedPackIndexRoute
   '/_authenticated/templates/': typeof AuthenticatedTemplatesIndexRoute
 }
 export interface FileRouteTypes {
@@ -124,10 +142,12 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/gear/$id'
     | '/gear/new'
+    | '/pack/$id'
     | '/templates/$id'
     | '/trips/$id'
     | '/trips/new'
     | '/gear/'
+    | '/pack/'
     | '/templates/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -136,10 +156,12 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/gear/$id'
     | '/gear/new'
+    | '/pack/$id'
     | '/templates/$id'
     | '/trips/$id'
     | '/trips/new'
     | '/gear'
+    | '/pack'
     | '/templates'
   id:
     | '__root__'
@@ -149,10 +171,12 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/_authenticated/gear/$id'
     | '/_authenticated/gear/new'
+    | '/_authenticated/pack/$id'
     | '/_authenticated/templates/$id'
     | '/_authenticated/trips/$id'
     | '/_authenticated/trips/new'
     | '/_authenticated/gear/'
+    | '/_authenticated/pack/'
     | '/_authenticated/templates/'
   fileRoutesById: FileRoutesById
 }
@@ -214,6 +238,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedGearNewRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/pack/': {
+      id: '/_authenticated/pack/'
+      path: '/pack'
+      fullPath: '/pack/'
+      preLoaderRoute: typeof AuthenticatedPackIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pack/$id': {
+      id: '/_authenticated/pack/$id'
+      path: '/pack/$id'
+      fullPath: '/pack/$id'
+      preLoaderRoute: typeof AuthenticatedPackIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/templates/': {
       id: '/_authenticated/templates/'
       path: '/templates'
@@ -248,20 +286,24 @@ declare module '@tanstack/react-router' {
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedGearIdRoute: typeof AuthenticatedGearIdRoute
   AuthenticatedGearNewRoute: typeof AuthenticatedGearNewRoute
+  AuthenticatedPackIdRoute: typeof AuthenticatedPackIdRoute
   AuthenticatedTemplatesIdRoute: typeof AuthenticatedTemplatesIdRoute
   AuthenticatedTripsIdRoute: typeof AuthenticatedTripsIdRoute
   AuthenticatedTripsNewRoute: typeof AuthenticatedTripsNewRoute
   AuthenticatedGearIndexRoute: typeof AuthenticatedGearIndexRoute
+  AuthenticatedPackIndexRoute: typeof AuthenticatedPackIndexRoute
   AuthenticatedTemplatesIndexRoute: typeof AuthenticatedTemplatesIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedGearIdRoute: AuthenticatedGearIdRoute,
   AuthenticatedGearNewRoute: AuthenticatedGearNewRoute,
+  AuthenticatedPackIdRoute: AuthenticatedPackIdRoute,
   AuthenticatedTemplatesIdRoute: AuthenticatedTemplatesIdRoute,
   AuthenticatedTripsIdRoute: AuthenticatedTripsIdRoute,
   AuthenticatedTripsNewRoute: AuthenticatedTripsNewRoute,
   AuthenticatedGearIndexRoute: AuthenticatedGearIndexRoute,
+  AuthenticatedPackIndexRoute: AuthenticatedPackIndexRoute,
   AuthenticatedTemplatesIndexRoute: AuthenticatedTemplatesIndexRoute,
 }
 
