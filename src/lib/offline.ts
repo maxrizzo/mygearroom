@@ -69,3 +69,11 @@ export async function flushQueue() {
   localStorage.setItem(QUEUE, JSON.stringify(left));
   return q.length - left.length;
 }
+
+export function writeCache(key: string, v: unknown) {
+  try {
+    localStorage.setItem(PREFIX + key, JSON.stringify(v));
+  } catch {
+    /* ignore */
+  }
+}

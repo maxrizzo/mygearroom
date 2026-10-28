@@ -13,11 +13,18 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedSettingsRouteImport } from './routes/_authenticated/settings'
 import { Route as AuthenticatedGearIndexRouteImport } from './routes/_authenticated/gear/index'
 import { Route as AuthenticatedGearIdRouteImport } from './routes/_authenticated/gear/$id'
 import { Route as AuthenticatedGearNewRouteImport } from './routes/_authenticated/gear/new'
+import { Route as AuthenticatedLogbookIndexRouteImport } from './routes/_authenticated/logbook/index'
+import { Route as AuthenticatedLogbookIdRouteImport } from './routes/_authenticated/logbook/$id'
+import { Route as AuthenticatedPackIndexRouteImport } from './routes/_authenticated/pack/index'
+import { Route as AuthenticatedPackIdRouteImport } from './routes/_authenticated/pack/$id'
 import { Route as AuthenticatedTemplatesIndexRouteImport } from './routes/_authenticated/templates/index'
 import { Route as AuthenticatedTemplatesIdRouteImport } from './routes/_authenticated/templates/$id'
+import { Route as AuthenticatedTripsIdRouteImport } from './routes/_authenticated/trips/$id'
+import { Route as AuthenticatedTripsNewRouteImport } from './routes/_authenticated/trips/new'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -38,6 +45,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedSettingsRoute = AuthenticatedSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedGearIndexRoute = AuthenticatedGearIndexRouteImport.update({
   id: '/gear/',
   path: '/gear/',
@@ -53,6 +65,27 @@ const AuthenticatedGearNewRoute = AuthenticatedGearNewRouteImport.update({
   path: '/gear/new',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedLogbookIndexRoute =
+  AuthenticatedLogbookIndexRouteImport.update({
+    id: '/logbook/',
+    path: '/logbook/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedLogbookIdRoute = AuthenticatedLogbookIdRouteImport.update({
+  id: '/logbook/$id',
+  path: '/logbook/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPackIndexRoute = AuthenticatedPackIndexRouteImport.update({
+  id: '/pack/',
+  path: '/pack/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPackIdRoute = AuthenticatedPackIdRouteImport.update({
+  id: '/pack/$id',
+  path: '/pack/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedTemplatesIndexRoute =
   AuthenticatedTemplatesIndexRouteImport.update({
     id: '/templates/',
@@ -65,25 +98,49 @@ const AuthenticatedTemplatesIdRoute =
     path: '/templates/$id',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedTripsIdRoute = AuthenticatedTripsIdRouteImport.update({
+  id: '/trips/$id',
+  path: '/trips/$id',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTripsNewRoute = AuthenticatedTripsNewRouteImport.update({
+  id: '/trips/new',
+  path: '/trips/new',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/settings': typeof AuthenticatedSettingsRoute
   '/gear/$id': typeof AuthenticatedGearIdRoute
   '/gear/new': typeof AuthenticatedGearNewRoute
+  '/logbook/$id': typeof AuthenticatedLogbookIdRoute
+  '/pack/$id': typeof AuthenticatedPackIdRoute
   '/templates/$id': typeof AuthenticatedTemplatesIdRoute
+  '/trips/$id': typeof AuthenticatedTripsIdRoute
+  '/trips/new': typeof AuthenticatedTripsNewRoute
   '/gear/': typeof AuthenticatedGearIndexRoute
+  '/logbook/': typeof AuthenticatedLogbookIndexRoute
+  '/pack/': typeof AuthenticatedPackIndexRoute
   '/templates/': typeof AuthenticatedTemplatesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/settings': typeof AuthenticatedSettingsRoute
   '/gear/$id': typeof AuthenticatedGearIdRoute
   '/gear/new': typeof AuthenticatedGearNewRoute
+  '/logbook/$id': typeof AuthenticatedLogbookIdRoute
+  '/pack/$id': typeof AuthenticatedPackIdRoute
   '/templates/$id': typeof AuthenticatedTemplatesIdRoute
+  '/trips/$id': typeof AuthenticatedTripsIdRoute
+  '/trips/new': typeof AuthenticatedTripsNewRoute
   '/gear': typeof AuthenticatedGearIndexRoute
+  '/logbook': typeof AuthenticatedLogbookIndexRoute
+  '/pack': typeof AuthenticatedPackIndexRoute
   '/templates': typeof AuthenticatedTemplatesIndexRoute
 }
 export interface FileRoutesById {
@@ -92,10 +149,17 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/settings': typeof AuthenticatedSettingsRoute
   '/_authenticated/gear/$id': typeof AuthenticatedGearIdRoute
   '/_authenticated/gear/new': typeof AuthenticatedGearNewRoute
+  '/_authenticated/logbook/$id': typeof AuthenticatedLogbookIdRoute
+  '/_authenticated/pack/$id': typeof AuthenticatedPackIdRoute
   '/_authenticated/templates/$id': typeof AuthenticatedTemplatesIdRoute
+  '/_authenticated/trips/$id': typeof AuthenticatedTripsIdRoute
+  '/_authenticated/trips/new': typeof AuthenticatedTripsNewRoute
   '/_authenticated/gear/': typeof AuthenticatedGearIndexRoute
+  '/_authenticated/logbook/': typeof AuthenticatedLogbookIndexRoute
+  '/_authenticated/pack/': typeof AuthenticatedPackIndexRoute
   '/_authenticated/templates/': typeof AuthenticatedTemplatesIndexRoute
 }
 export interface FileRouteTypes {
@@ -104,20 +168,34 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/reset-password'
+    | '/settings'
     | '/gear/$id'
     | '/gear/new'
+    | '/logbook/$id'
+    | '/pack/$id'
     | '/templates/$id'
+    | '/trips/$id'
+    | '/trips/new'
     | '/gear/'
+    | '/logbook/'
+    | '/pack/'
     | '/templates/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/auth'
     | '/reset-password'
+    | '/settings'
     | '/gear/$id'
     | '/gear/new'
+    | '/logbook/$id'
+    | '/pack/$id'
     | '/templates/$id'
+    | '/trips/$id'
+    | '/trips/new'
     | '/gear'
+    | '/logbook'
+    | '/pack'
     | '/templates'
   id:
     | '__root__'
@@ -125,10 +203,17 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/reset-password'
+    | '/_authenticated/settings'
     | '/_authenticated/gear/$id'
     | '/_authenticated/gear/new'
+    | '/_authenticated/logbook/$id'
+    | '/_authenticated/pack/$id'
     | '/_authenticated/templates/$id'
+    | '/_authenticated/trips/$id'
+    | '/_authenticated/trips/new'
     | '/_authenticated/gear/'
+    | '/_authenticated/logbook/'
+    | '/_authenticated/pack/'
     | '/_authenticated/templates/'
   fileRoutesById: FileRoutesById
 }
@@ -169,6 +254,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/settings': {
+      id: '/_authenticated/settings'
+      path: '/settings'
+      fullPath: '/settings'
+      preLoaderRoute: typeof AuthenticatedSettingsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/gear/': {
       id: '/_authenticated/gear/'
       path: '/gear'
@@ -190,6 +282,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedGearNewRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/logbook/': {
+      id: '/_authenticated/logbook/'
+      path: '/logbook'
+      fullPath: '/logbook/'
+      preLoaderRoute: typeof AuthenticatedLogbookIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/logbook/$id': {
+      id: '/_authenticated/logbook/$id'
+      path: '/logbook/$id'
+      fullPath: '/logbook/$id'
+      preLoaderRoute: typeof AuthenticatedLogbookIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pack/': {
+      id: '/_authenticated/pack/'
+      path: '/pack'
+      fullPath: '/pack/'
+      preLoaderRoute: typeof AuthenticatedPackIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/pack/$id': {
+      id: '/_authenticated/pack/$id'
+      path: '/pack/$id'
+      fullPath: '/pack/$id'
+      preLoaderRoute: typeof AuthenticatedPackIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/templates/': {
       id: '/_authenticated/templates/'
       path: '/templates'
@@ -204,22 +324,50 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedTemplatesIdRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/trips/$id': {
+      id: '/_authenticated/trips/$id'
+      path: '/trips/$id'
+      fullPath: '/trips/$id'
+      preLoaderRoute: typeof AuthenticatedTripsIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/trips/new': {
+      id: '/_authenticated/trips/new'
+      path: '/trips/new'
+      fullPath: '/trips/new'
+      preLoaderRoute: typeof AuthenticatedTripsNewRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedSettingsRoute: typeof AuthenticatedSettingsRoute
   AuthenticatedGearIdRoute: typeof AuthenticatedGearIdRoute
   AuthenticatedGearNewRoute: typeof AuthenticatedGearNewRoute
+  AuthenticatedLogbookIdRoute: typeof AuthenticatedLogbookIdRoute
+  AuthenticatedPackIdRoute: typeof AuthenticatedPackIdRoute
   AuthenticatedTemplatesIdRoute: typeof AuthenticatedTemplatesIdRoute
+  AuthenticatedTripsIdRoute: typeof AuthenticatedTripsIdRoute
+  AuthenticatedTripsNewRoute: typeof AuthenticatedTripsNewRoute
   AuthenticatedGearIndexRoute: typeof AuthenticatedGearIndexRoute
+  AuthenticatedLogbookIndexRoute: typeof AuthenticatedLogbookIndexRoute
+  AuthenticatedPackIndexRoute: typeof AuthenticatedPackIndexRoute
   AuthenticatedTemplatesIndexRoute: typeof AuthenticatedTemplatesIndexRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedSettingsRoute: AuthenticatedSettingsRoute,
   AuthenticatedGearIdRoute: AuthenticatedGearIdRoute,
   AuthenticatedGearNewRoute: AuthenticatedGearNewRoute,
+  AuthenticatedLogbookIdRoute: AuthenticatedLogbookIdRoute,
+  AuthenticatedPackIdRoute: AuthenticatedPackIdRoute,
   AuthenticatedTemplatesIdRoute: AuthenticatedTemplatesIdRoute,
+  AuthenticatedTripsIdRoute: AuthenticatedTripsIdRoute,
+  AuthenticatedTripsNewRoute: AuthenticatedTripsNewRoute,
   AuthenticatedGearIndexRoute: AuthenticatedGearIndexRoute,
+  AuthenticatedLogbookIndexRoute: AuthenticatedLogbookIndexRoute,
+  AuthenticatedPackIndexRoute: AuthenticatedPackIndexRoute,
   AuthenticatedTemplatesIndexRoute: AuthenticatedTemplatesIndexRoute,
 }
 
