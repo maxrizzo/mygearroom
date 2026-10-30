@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { CalendarSearch, ChevronRight, Plus } from "lucide-react";
+import { CalendarSearch, ChevronRight, ListChecks, Plus } from "lucide-react";
 import { format } from "date-fns";
 import { toast } from "sonner";
 import { useTrips } from "@/lib/data";
@@ -53,7 +53,8 @@ function PackIndex() {
         eyebrow="Get ready"
         title="Packing"
         action={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
+            <Button asChild variant="outline" className="h-11 rounded-full"><Link to="/templates"><ListChecks className="h-4 w-4" /> Trip templates</Link></Button>
             <Button variant="secondary" className="h-11 rounded-full" disabled={importing} onClick={runImport}>
               <CalendarSearch className={"h-4 w-4 " + (importing ? "animate-pulse" : "")} /> {importing ? "Scanning…" : "From calendar"}
             </Button>

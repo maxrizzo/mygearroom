@@ -1,7 +1,7 @@
 import { createFileRoute, Link, Outlet, redirect } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
-import { Backpack, BookOpen, LayoutGrid, ListChecks, WifiOff } from "lucide-react";
+import { Backpack, BookOpen, LayoutGrid, WifiOff } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { flushQueue } from "@/lib/offline";
@@ -23,7 +23,6 @@ export const Route = createFileRoute("/_authenticated")({
 
 const NAV = [
   { to: "/gear", label: "Gear wall", icon: LayoutGrid },
-  { to: "/templates", label: "Templates", icon: ListChecks },
   { to: "/pack", label: "Packing", icon: Backpack },
   { to: "/logbook", label: "Logbook", icon: BookOpen },
 ] as const;
@@ -73,6 +72,12 @@ function Layout() {
             </Link>
           ))}
         </nav>
+        <Button asChild variant="ghost" className="mt-auto h-auto justify-start gap-3 py-2">
+          <Link to="/settings" aria-label="Profile and settings">
+            <ProfileAvatar url={profile?.avatar_url} name={profile?.display_name ?? ""} />
+            <span className="min-w-0 truncate text-sm font-semibold">{name}</span>
+          </Link>
+        </Button>
       </aside>
 
       {!online && (
@@ -82,19 +87,11 @@ function Layout() {
       )}
 
       <main className="mx-auto max-w-6xl px-4 pb-safe pt-6 sm:px-6 md:pb-12 md:pt-10">
-        <header className="mb-6 flex justify-end">
-          <Button asChild variant="ghost" className="h-auto max-w-full gap-3 py-2" >
-            <Link to="/settings" aria-label="Profile and settings">
-              <ProfileAvatar url={profile?.avatar_url} name={profile?.display_name ?? ""} />
-              <span className="max-w-48 truncate text-sm font-semibold">{name}</span>
-            </Link>
-          </Button>
-        </header>
         <Outlet />
       </main>
 
       <nav className="fixed inset-x-0 bottom-0 z-40 border-t bg-card/95 backdrop-blur md:hidden" style={{ paddingBottom: "env(safe-area-inset-bottom)" }}>
-        <div className="grid grid-cols-5">
+        <div className="grid grid-cols-4">
           {NAV.map(({ to, label, icon: Icon }) => (
             <Link
               key={to}

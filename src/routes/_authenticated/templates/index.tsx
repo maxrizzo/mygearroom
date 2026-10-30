@@ -43,7 +43,7 @@ function Templates() {
     <div>
       <PageHeader
         eyebrow="Trip types"
-        title="Templates"
+        title="Trip templates"
         action={
           <div className="flex gap-2">
             <Button asChild variant="secondary" className="h-11 hidden sm:inline-flex"><Link to="/trips/new">Plan a trip</Link></Button>

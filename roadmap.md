@@ -1,3 +1,5 @@
 - [x] Add editable account name and photo.
 - [x] Replace menu account identity with linked avatar/name in the header.
 - [x] Verify saving and reading profile through the app.
+- [ ] Keep profile identity in the main menu only.
+- [ ] Move Trip templates into Packing and verify navigation.
