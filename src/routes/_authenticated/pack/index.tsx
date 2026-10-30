@@ -2,14 +2,15 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { CalendarSearch, ChevronRight, ListChecks, Plus } from "lucide-react";
+import { CalendarSearch, ChevronDown, ChevronRight, ListChecks, Plus } from "lucide-react";
 import { format } from "date-fns";
 import { toast } from "sonner";
 import { useTrips } from "@/lib/data";
 import { importCalendarTrips } from "@/lib/calendar.functions";
 import { cap } from "@/lib/gear";
 import { Button } from "@/components/ui/button";
-import { Empty, PageHeader } from "@/components/gear-ui";
+import { Empty } from "@/components/gear-ui";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 
 export const Route = createFileRoute("/_authenticated/pack/")({
   head: () => ({ meta: [
@@ -49,20 +50,27 @@ function PackIndex() {
 
   return (
     <div>
-      <PageHeader
-        eyebrow="Get ready"
-        title="Packing"
-        action={
-          <div className="flex flex-wrap gap-2">
-            <Button asChild variant="outline" className="h-11 rounded-full"><Link to="/templates"><ListChecks className="h-4 w-4" /> Trip templates</Link></Button>
-            <Button variant="secondary" className="h-11 rounded-full" disabled={importing} onClick={runImport}>
-              <CalendarSearch className={"h-4 w-4 " + (importing ? "animate-pulse" : "")} /> {importing ? "Scanning…" : "From calendar"}
+      <div className="mb-4 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3 sm:flex sm:justify-between">
+        <div className="min-w-0">
+          <p className="eyebrow mb-1">Get ready</p>
+          <h1 className="truncate text-3xl font-extrabold sm:text-4xl">Packing</h1>
+        </div>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button className="h-11 shrink-0 rounded-full" disabled={importing}>
+              <Plus className="h-4 w-4 shrink-0" /> {importing ? "Scanning…" : "New trip"} <ChevronDown className="h-4 w-4 shrink-0" />
             </Button>
-            <Button asChild className="h-11 rounded-full"><Link to="/trips/new"><Plus className="h-4 w-4" /> New trip</Link></Button>
-          </div>
-        }
-      />
-      {!live.length && <Empty title="No upcoming trips">Plan a trip from a template, or tap "From calendar" to pull trips from Google Calendar.</Empty>}
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem asChild><Link to="/trips/new" className="min-h-11"><Plus className="mr-2 h-4 w-4 shrink-0" /> Create trip</Link></DropdownMenuItem>
+            <DropdownMenuItem className="min-h-11" onSelect={() => void runImport()}><CalendarSearch className="mr-2 h-4 w-4 shrink-0" /> From calendar</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+      <div className="mb-6 border-b pb-4">
+        <Button asChild variant="outline" className="h-11 rounded-full"><Link to="/templates"><ListChecks className="h-4 w-4 shrink-0" /> Trip templates</Link></Button>
+      </div>
+      {!live.length && <Empty title="No upcoming trips">No trips planned yet.</Empty>}
       {review.length > 0 && <Group title="To review" trips={review} />}
       {active.length > 0 && <Group title="Active" trips={active} highlight />}
       {upcoming.length > 0 && <Group title="Upcoming" trips={upcoming} />}
