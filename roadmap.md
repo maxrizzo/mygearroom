@@ -3,3 +3,4 @@
 - [x] Verify saving and reading profile through the app.
 - [x] Keep profile identity in the main menu only.
 - [x] Move Trip templates into Packing and verify navigation.
+- [x] Fix the phone Packing header and nest calendar search under New trip.
