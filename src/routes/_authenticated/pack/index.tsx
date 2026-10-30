@@ -50,7 +50,7 @@ function PackIndex() {
 
   return (
     <div>
-      <div className="mb-4 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3 sm:flex sm:justify-between">
+      <div className="mb-6 grid grid-cols-[minmax(0,1fr)_auto] items-end gap-3 sm:flex sm:justify-between">
         <div className="min-w-0">
           <p className="eyebrow mb-1">Get ready</p>
           <h1 className="truncate text-3xl font-extrabold sm:text-4xl">Packing</h1>
@@ -64,11 +64,9 @@ function PackIndex() {
           <DropdownMenuContent align="end">
             <DropdownMenuItem asChild><Link to="/trips/new" className="min-h-11"><Plus className="mr-2 h-4 w-4 shrink-0" /> Create trip</Link></DropdownMenuItem>
             <DropdownMenuItem className="min-h-11" onSelect={() => void runImport()}><CalendarSearch className="mr-2 h-4 w-4 shrink-0" /> From calendar</DropdownMenuItem>
+            <DropdownMenuItem asChild><Link to="/templates" className="min-h-11"><ListChecks className="mr-2 h-4 w-4 shrink-0" /> Trip templates</Link></DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
-      </div>
-      <div className="mb-6 border-b pb-4">
-        <Button asChild variant="outline" className="h-11 rounded-full"><Link to="/templates"><ListChecks className="h-4 w-4 shrink-0" /> Trip templates</Link></Button>
       </div>
       {!live.length && <Empty title="No upcoming trips">No trips planned yet.</Empty>}
       {review.length > 0 && <Group title="To review" trips={review} />}
