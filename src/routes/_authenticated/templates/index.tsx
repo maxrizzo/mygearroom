@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
-import { ChevronRight, Plus } from "lucide-react";
+import { ArrowLeft, ChevronRight, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { useTemplates } from "@/lib/data";
@@ -41,9 +41,10 @@ function Templates() {
 
   return (
     <div>
+      <Link to="/pack" className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground"><ArrowLeft className="h-4 w-4" /> Packing</Link>
       <PageHeader
         eyebrow="Trip types"
-        title="Templates"
+        title="Trip templates"
         action={
           <div className="flex gap-2">
             <Button asChild variant="secondary" className="h-11 hidden sm:inline-flex"><Link to="/trips/new">Plan a trip</Link></Button>

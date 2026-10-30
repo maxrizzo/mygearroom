@@ -44,7 +44,7 @@ function TemplateEdit() {
 
   return (
     <div>
-      <Link to="/templates" className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground"><ArrowLeft className="h-4 w-4" /> Templates</Link>
+      <Link to="/templates" className="mb-4 inline-flex items-center gap-1 text-sm text-muted-foreground"><ArrowLeft className="h-4 w-4" /> Trip templates</Link>
       <PageHeader
         eyebrow={`${rows.length} items · ${formatWeight(weight)} base`}
         title={t.name}
